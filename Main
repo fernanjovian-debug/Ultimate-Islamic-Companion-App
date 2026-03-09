@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Islamic Companion</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f0f0f0; }
+header { background:#0288D1; color:white; text-align:center; padding:20px; }
+.container { padding:16px; }
+h2 { margin-top:16px; padding:8px; border-radius:6px; color:white; }
+.section { padding:12px; margin:12px 0; border-radius:8px; color:white; }
+.companions { background:#4CAF50; }
+.daily-virtue { background:#FF9800; }
+.daily-quote { background:#009688; }
+.durood { background:#9C27B0; }
+.istighfar { background:#E91E63; }
+.qibla { background:#03A9F4; }
+.salah { background:#795548; }
+.duas { background:#607D8B; }
+.dhikrs { background:#8BC34A; }
+.quran { background:#F44336; }
+.hadith { background:#FF5722; }
+.card { background:white; padding:10px; border-radius:8px; margin:6px 0; color:black; cursor:pointer; display:flex; align-items:center; }
+.card img { width:60px; height:60px; border-radius:50%; margin-right:12px; }
+.collapsible { background:white; color:black; cursor:pointer; padding:10px; width:100%; border:none; text-align:left; outline:none; font-size:16px; border-radius:6px; margin-top:6px;}
+.content { padding:0 18px; display:none; overflow:hidden; background-color:#f1f1f1; border-radius:6px; margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Ultimate Islamic Companion</h1>
+</header>
+
+<div class="container">
+
+<!-- Daily Virtue -->
+<div class="section daily-virtue">
+<h2>🌟 Daily Virtue</h2>
+<p id="daily-virtue"></p>
+</div>
+
+<!-- Daily Quote -->
+<div class="section daily-quote">
+<h2>📜 Daily Islamic Quote</h2>
+<p id="daily-quote"></p>
+</div>
+
+<!-- Ten Companions -->
+<div class="section companions">
+<h2>🕌 Ten Promised Companions</h2>
+<div id="list-container"></div>
+</div>
+
+<!-- Qibla -->
+<div class="section qibla">
+<h2>🕋 Qibla Direction</h2>
+<p id="qibla-info">Allow location access on mobile to see direction.</p>
+</div>
+
+<!-- Salah Times -->
+<div class="section salah">
+<h2>⏰ Salah Times</h2>
+<p id="salah-times">Fajr: 05:00, Dhuhr: 12:30, Asr: 16:00, Maghrib: 18:30, Isha: 20:00 (Adjust by city/madhab)</p>
+</div>
+
+<!-- Duroods -->
+<div class="section durood">
+<h2>📿 10 Daily Duroods</h2>
+<button class="collapsible">Show/Hide</button>
+<div class="content"><ul id="duroods-list"></ul></div>
+</div>
+
+<!-- Istighfar -->
+<div class="section istighfar">
+<h2>🕋 10 Daily Istighfars</h2>
+<button class="collapsible">Show/Hide</button>
+<div class="content"><ul id="istighfar-list"></ul></div>
+</div>
+
+<!-- Hisnul Muslim Duas -->
+<div class="section duas">
+<h2>📖 Hisnul Muslim Duas</h2>
+<button class="collapsible">Show/Hide</button>
+<div class="content"><ul id="duas-list"></ul></div>
+</div>
+
+<!-- Dhikrs -->
+<div class="section dhikrs">
+<h2>🕋 Short & Useful Dhikrs</h2>
+<button class="collapsible">Show/Hide</button>
+<div class="content"><ul id="dhikrs-list"></ul></div>
+</div>
+
+<!-- Quran Ayahs -->
+<div class="section quran">
+<h2>📖 Short Quranic Ayahs</h2>
+<button class="collapsible">Show/Hide</button>
+<div class="content"><ul id="quran-list"></ul></div>
+</div>
+
+<!-- Hadiths -->
+<div class="section hadith">
+<h2>📜 Impactful Hadiths</h2>
+<button class="collapsible">Show/Hide</button>
+<div class="content"><ul id="hadith-list"></ul></div>
+</div>
+
+</div>
+
+<script>
+// ======= Daily Virtue & Quote =======
+const sahabas = [
+{name:"Abu Bakr As-Siddiq",virtues:["Faith","Honesty","Generosity","Loyalty"]},
+{name:"Umar ibn al-Khattab",virtues:["Justice","Courage","Insight","Leadership"]},
+{name:"Uthman ibn Affan",virtues:["Generosity","Modesty","Patience","Devotion"]},
+{name:"Ali ibn Abi Talib",virtues:["Wisdom","Bravery","Knowledge","Justice"]},
+{name:"Talha ibn Ubaydullah",virtues:["Bravery","Generosity","Loyalty"]},
+{name:"Zubair ibn al-Awwam",virtues:["Courage","Devotion","Generosity"]},
+{name:"Abdur-Rahman ibn Awf",virtues:["Generosity","Honesty","Charity","Support"]},
+{name:"Sa’d ibn Abi Waqqas",virtues:["Military Skill","Piety","Humility","Faith"]},
+{name:"Sa’id ibn Zayd",virtues:["Loyalty","Devotion","Faith","Courage"]},
+{name:"Abu Ubaidah ibn al-Jarrah",virtues:["Trustworthiness","Leadership","Courage","Devotion"]}
+];
+
+function showDailyVirtue(){
+const today=new Date();
+const daySeed=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+const index=daySeed%sahabas.length;
+const virtueIndex=daySeed%sahabas[index].virtues.length;
+document.getElementById('daily-virtue').innerText=`${sahabas[index].name}: ${sahabas[index].virtues[virtueIndex]}`;
+}
+showDailyVirtue();
+
+const quotes=[
+"Faith is the light of the heart. — Prophet ﷺ",
+"Patience is the key to relief. — Quran 94:5-6",
+"The best among you are those who learn Quran and teach it. — Hadith",
+"Indeed, Allah is with the patient. — Quran 2:153",
+"Make du’a, for it is the essence of worship.",
+"Smile, for charity is rewarded even in a smile.",
+"Kindness never goes wasted in the eyes of Allah.",
+"Do good deeds for Allah, not for people.",
+"The strongest among you is he who controls his anger.",
+"Remember Allah often, He will remember you."
+];
+
+function showDailyQuote(){
+const today=new Date();
+const daySeed=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+const index=daySeed%quotes.length;
+document.getElementById('daily-quote').innerText=quotes[index];
+}
+showDailyQuote();
+
+// ====== Ten Companions List ======
+const listContainer=document.getElementById('list-container');
+sahabas.forEach((sahaba)=>{
+const card=document.createElement('div');
+card.className='card';
+card.innerHTML=`<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAA..."><span>${sahaba.name}</span>`;
+card.onclick=()=>alert(`${sahaba.name}\nVirtues: ${sahaba.virtues.join(', ')}`);
+listContainer.appendChild(card);
+});
+
+// ====== Collapsible Sections ======
+const collapsibles=document.getElementsByClassName('collapsible');
+for(let i=0;i<collapsibles.length;i++){
+collapsibles[i].addEventListener('click',function(){
+this.classList.toggle('active');
+const content=this.nextElementSibling;
+if(content.style.display==="block"){content.style.display="none";}else{content.style.display="block";}
+});
+}
+
+// ====== Duroods ======
+const duroods=["Durood Shareef Arabic","Durood Urdu","Durood Farsi","Durood English","Durood Bangla",
+"Another Durood Arabic","Another Durood Urdu","Another Durood Farsi","Another Durood English","Another Durood Bangla"];
+const duroodList=document.getElementById('duroods-list');
+duroods.forEach(d=>{let li=document.createElement('li');li.innerText=d;duroodList.appendChild(li);});
+
+// ====== Istighfars ======
+const istighfars=["Astaghfirullah Arabic","Astaghfirullah Urdu","Astaghfirullah Farsi","Astaghfirullah English","Astaghfirullah Bangla",
+"Another Istighfar Arabic","Another Istighfar Urdu","Another Istighfar Farsi","Another Istighfar English","Another Istighfar Bangla"];
+const istighfarList=document.getElementById('istighfar-list');
+istighfars.forEach(i=>{let li=document.createElement('li');li.innerText=i;istighfarList.appendChild(li);});
+
+// ====== Hisnul Muslim Duas ======
+const duas=["Dua Before Sleeping","Dua After Waking","Dua Before Eating","Dua After Eating","Dua Entering Mosque"];
+const duasList=document.getElementById('duas-list');
+duas.forEach(d=>{let li=document.createElement('li');li.innerText=d;duasList.appendChild(li);});
+
+// ====== Dhikrs ======
+const dhikrs=["SubhanAllah","Alhamdulillah","Allahu Akbar","La ilaha illallah","Astaghfirullah"];
+const dhikrsList=document.getElementById('dhikrs-list');
+dhikrs.forEach(d=>{let li=document.createElement('li');li.innerText=d;dhikrsList.appendChild(li);});
+
+// ====== Quran Ayahs ======
+const quranAyahs=["Allah does not burden a soul beyond that it can bear — 2:286","Indeed, with hardship comes ease — 94:6"];
+const quranList=document.getElementById('quran-list');
+quranAyahs.forEach(q=>{let li=document.createElement('li');li.innerText=q;quranList.appendChild(li);});
+
+// ====== Hadiths ======
+const hadiths=["The best among you are those who learn and teach the Quran — Prophet ﷺ","Actions are judged by intentions — Prophet ﷺ"];
+const hadithList=document.getElementById('hadith-list');
+hadiths.forEach(h=>{let li=document.createElement('li');li.innerText=h;hadithList.appendChild(li);});
+
+// ====== Qibla Placeholder ======
+document.getElementById('qibla-info').innerText="Open app on mobile and allow location to see Qibla direction.";
+
+</script>
+
+</body>
+</html>
